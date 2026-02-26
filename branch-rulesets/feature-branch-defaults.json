@@ -1,0 +1,44 @@
+{
+  "name": "Feature branch defaults",
+  "target": "branch",
+  "source_type": "Repository",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "refs/heads/feature/*",
+        "refs/heads/fix/*",
+        "refs/heads/chore/*",
+        "refs/heads/docs/*",
+        "refs/heads/release/*"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "non_fast_forward"
+    },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "dismiss_stale_reviews_on_push": false,
+        "required_approving_review_count": 0,
+        "required_review_thread_resolution": false,
+        "automatic_copilot_code_review_enabled": true
+      }
+    },
+    {
+      "type": "branch_name_pattern",
+      "parameters": {
+        "name": "Enforce branch naming convention",
+        "negate": false,
+        "pattern": "^(main|feature/.+|fix/.+|chore/.+|docs/.+|release/.+)$",
+        "operator": "regex"
+      }
+    }
+  ],
+  "bypass_actors": []
+}
